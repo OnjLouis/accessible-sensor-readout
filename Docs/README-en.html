@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Current version: 6.6.3.</p>
+<p>Current version: 6.6.4.</p>
 <p><strong>Important update note:</strong> If you are running 6.0.0 or 6.1.0, download the current release manually once. Those two versions cannot complete their own signed update because the temporary updater omitted a required program file. Your settings are preserved, and later automatic updates work normally.</p>
 <h2 id="contents">Contents</h2>
 <ul>
@@ -49,6 +49,7 @@
 <li><a href="#license">License</a></li>
 </ul>
 <h2 id="changelog">Changelog</h2>
+<h3>6.6.4</h3><ul><li>Fixed: A slow disk no longer holds up start feedback or clicks from other disks.</li></ul>
 <h3>6.6.3</h3><ul><li>Fixed: Spoken hotkey imports can restore available shortcuts.</li><li>Added: Export only spoken hotkeys directly from the Hotkeys tab.</li></ul>
 <h3>6.6.2</h3><ul><li>Added: Set separate read and write click pitches for each physical disk.</li></ul>
 <h3>6.6.1</h3><ul><li>Fixed: Disk activity sounds no longer go silent after extended listening due to clock drift.</li><li>Improved: Disk activity uses shorter clicks and separates closely grouped reads and writes so both can be heard.</li><li>Improved: Spoken readings from a named remote computer start with its name, without repeating &quot;Remote computer&quot;.</li></ul>
@@ -1295,6 +1296,7 @@
 <p>The separate Linux server enables verified automatic updates by default. Its <code>sudo sensor-readout-server-control setup</code> command can safely change the listening address, port, reachable client address, request timeout, inactive-computer retention, automatic-update choice, or server access token, with a service health check and rollback if the new settings fail. Server updates use their own stable <code>server-vX.Y.Z</code> release channel and exact <code>SensorReadout-Server-X.Y.Z.zip</code> archive; the server ignores Windows client releases, and the Windows updater ignores server releases. Both updaters require the expected SHA-256 digest and a valid Sensor Readout RSA signature before replacing files. The relay never receives the monitoring password, so that password is changed only in Sensor Readout on the participating computers.</p>
 <h2 id="network-tools">Network Tools</h2><p>Use <code>Options</code> &gt; <code>Network tools...</code> or <code>Ctrl+Shift+T</code> to look up an IP address or host name. Sensor Readout resolves DNS, classifies IPv4 and IPv6 addresses, attempts reverse DNS, and can send four ping requests to show latency and packet loss. When you enter a literal IP address and reverse DNS returns a host name, Sensor Readout also resolves that name and lists its related IPv4 and IPv6 addresses in a separate branch. For each resolved public address, it can show provider, organization, autonomous system, connection type, and approximate location inside that address's branch, using the same online lookup service as the Network category.</p><p>Network Tools runs only when you request it. Private, local, loopback, link-local, and special-use addresses are not sent to the online metadata service. It does not test connection speed, scan ports, poll in the background, or keep a query history. A missing ping reply does not prove that a host is offline because some systems and networks block ping.</p>
 <h2 id="disk-activity-sounds">Disk Activity Sounds</h2>
+<p>Listening starts without waiting for a fresh disk inventory. Once Sensor Readout identifies a configured disk, its clicks follow the read and write activity reported by Windows.</p>
 <p>Disk Activity Sounds lets you hear local disk activity without watching the readings. Reads make a higher click and writes make a lower one. For example, when copying files between two physical drives, you can pan the source left and the destination right to hear them separately. Two drive letters on the same physical disk share one sound mix.</p>
 <h3>Start Listening</h3>
 <ol>

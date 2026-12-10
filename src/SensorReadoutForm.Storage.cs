@@ -286,6 +286,27 @@ public sealed partial class SensorReadoutForm : Form
         return devices;
     }
 
+    private static int? GetDiskInterfaceNumber(string path)
+    {
+        const int getDeviceNumber = 0x002D1080;
+        const int diskDeviceType = 7;
+        const uint shareReadWrite = 3;
+        const uint openExisting = 3;
+        using (var handle = StorageCreateFile(path, 0, shareReadWrite, IntPtr.Zero, openExisting, 0, IntPtr.Zero))
+        {
+            if (handle.IsInvalid) return null;
+
+            // STORAGE_DEVICE_NUMBER is three DWORDs; the disk number is the second.
+            var number = new byte[3 * sizeof(int)];
+            int returned;
+            if (!StorageDeviceIoControl(handle, getDeviceNumber, null, 0, number, number.Length, out returned, IntPtr.Zero) ||
+                returned != number.Length || BitConverter.ToInt32(number, 0) != diskDeviceType)
+                return null;
+            var index = BitConverter.ToInt32(number, sizeof(int));
+            return index >= 0 ? (int?)index : null;
+        }
+    }
+
     private static bool LooksLikeNvmeDisk(PhysicalStorageDevice disk)
     {
         var text = ((disk == null ? "" : disk.Model) + " " + (disk == null ? "" : disk.PnpDeviceId) + " " + (disk == null ? "" : disk.InterfaceType));

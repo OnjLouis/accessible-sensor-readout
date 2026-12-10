@@ -3,11 +3,90 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows.Forms;
 using Newtonsoft.Json;
 
 public sealed partial class SensorReadoutForm
 {
+    private void SelfTestDiskActivityStartup()
+    {
+        var fast = DiskActivityDeviceKey(@"SCSI\SampleFast");
+        var slow = DiskActivityDeviceKey(@"USBSTOR\SampleSlow");
+        var disabled = DiskActivityDeviceKey(@"USBSTOR\SampleDisabled");
+        var paths = new Dictionary<string, string> { { fast, "fast" }, { slow, "slow" }, { disabled, "disabled" } };
+        var savedMixes = settings.DiskActivitySounds;
+        var wasListening = settings.DiskActivityListening;
+        settings.DiskActivitySounds = new Dictionary<string, DiskSoundSetting>
+        {
+            { fast, new DiskSoundSetting { Enabled = true } },
+            { slow, new DiskSoundSetting { Enabled = true } },
+            { disabled, new DiskSoundSetting() }
+        };
+        var unexpected = 0;
+        using (var slowStarted = new ManualResetEventSlim())
+        using (var releaseSlow = new ManualResetEventSlim())
+        {
+            try
+            {
+                StartDiskActivityAudio(false, (engine, stop, ready) =>
+                {
+                    ready();
+                    stop.WaitHandle.WaitOne(12000);
+                }, () => RefreshDiskActivityDeviceMap(findPaths: () => paths, findNumber: path =>
+                {
+                    if (path == "fast") return 1;
+                    if (path == "slow")
+                    {
+                        slowStarted.Set();
+                        return releaseSlow.Wait(10000) ? (int?)2 : null;
+                    }
+                    Interlocked.Increment(ref unexpected);
+                    return 3;
+                }));
+
+                Require(WaitForDiskActivitySelfTest(() => diskAudioStatusKey == "diskAudio.on"),
+                    "A pending disk lookup delayed the start feedback.");
+                Require(WaitForDiskActivitySelfTest(() => slowStarted.IsSet && diskAudioIndexes.ContainsKey(fast)),
+                    "The fast disk did not become available while the other lookup was blocked.");
+                var pcm = new short[DiskActivityAudio.RenderSampleCount];
+                var sum = new int[pcm.Length];
+                diskAudioEngine.Record(2, false, Stopwatch.GetTimestamp());
+                Require(!diskAudioEngine.Render(sum, pcm), "An unresolved disk produced a click.");
+                diskAudioEngine.Record(1, false, Stopwatch.GetTimestamp());
+                Require(diskAudioEngine.Render(sum, pcm), "The resolved disk did not produce a click.");
+
+                releaseSlow.Set();
+                Require(WaitForDiskActivitySelfTest(() => diskAudioIndexes.ContainsKey(slow)),
+                    "The second disk did not join the running trace.");
+                Require(!diskAudioEngine.Render(sum, pcm), "Resolving a disk should not produce clicks by itself.");
+                diskAudioEngine.Record(2, true, Stopwatch.GetTimestamp());
+                Require(diskAudioEngine.Render(sum, pcm), "The newly mapped disk did not click on its first write.");
+                Require(Volatile.Read(ref unexpected) == 0, "The audio scan opened a disabled disk.");
+            }
+            finally
+            {
+                if (diskAudioStop != null) diskAudioStop.Cancel();
+                releaseSlow.Set();
+                WaitForDiskActivitySelfTest(() => diskAudioStop == null && diskAudioPendingNumbers.Count == 0);
+                diskAudioIndexes.Clear();
+                settings.DiskActivitySounds = savedMixes;
+                RememberDiskActivityListening(wasListening);
+            }
+        }
+    }
+
+    private static bool WaitForDiskActivitySelfTest(Func<bool> condition)
+    {
+        var watch = Stopwatch.StartNew();
+        while (!condition() && watch.ElapsedMilliseconds < 3000)
+        {
+            Application.DoEvents();
+            Thread.Sleep(5);
+        }
+        return condition();
+    }
+
     private static void SelfTestDiskActivityAudio()
     {
         SelfTestDiskActivitySliderKeys();

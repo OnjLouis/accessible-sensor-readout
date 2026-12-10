@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Versão atual: 6.6.3.</p>
+<p>Versão atual: 6.6.4.</p>
 <p><strong>Aviso importante sobre a atualização:</strong> Se utiliza a versão 6.0.0 ou 6.1.0, transfira manualmente a versão atual uma única vez. Essas duas versões não conseguem concluir a sua própria atualização assinada porque faltava um ficheiro necessário no atualizador temporário. As suas definições são preservadas e as atualizações automáticas posteriores voltam a funcionar normalmente.</p>
 <h2 id="contents">Conteúdo</h2>
 <ul>
@@ -50,6 +50,7 @@
 <li><a href="#license">Licença</a></li>
 </ul>
 <h2 id="changelog">Registro de alterações</h2>
+<h3>6.6.4</h3><ul><li>Corrigido: um disco lento já não atrasa o aviso de início nem os cliques dos outros discos.</li></ul>
 <h3>6.6.3</h3><ul><li>Corrigido: a importação de perfis de atalhos falados pode repor os atalhos disponíveis.</li><li>Adicionado: os atalhos falados podem ser exportados diretamente no separador Atalhos.</li></ul>
 <h3>6.6.2</h3><ul><li>Adicionado: ajuste separado dos tons dos cliques de leitura e escrita para cada disco físico.</li></ul>
 <h3>6.6.1</h3><ul><li>Corrigido: os sons de atividade dos discos deixam de se interromper durante uma escuta prolongada devido à diferença entre relógios.</li><li>Melhorado: os cliques dos discos são mais curtos e as leituras e escritas próximas ouvem-se separadamente.</li><li>Melhorado: as leituras faladas de um computador remoto identificado começam pelo nome, sem repetir «Computador remoto».</li></ul>
@@ -1282,6 +1283,7 @@
 <p>O servidor Linux separado ativa por predefinição atualizações automáticas verificadas. O comando <code>sudo sensor-readout-server-control setup</code> permite alterar com segurança o endereço de escuta, a porta, o endereço acessível aos clientes, o tempo limite dos pedidos, a retenção de computadores inativos, a opção de atualizações automáticas ou o token de acesso ao servidor. Em seguida verifica o serviço e repõe as definições anteriores se algo falhar. As atualizações do servidor usam o seu próprio canal estável <code>server-vX.Y.Z</code> e o arquivo exato <code>SensorReadout-Server-X.Y.Z.zip</code>; o servidor ignora as versões do Windows e o atualizador do Windows ignora as versões do servidor. Ambos os atualizadores exigem o resumo SHA-256 esperado e uma assinatura RSA válida do Sensor Readout antes de substituírem ficheiros. A palavra-passe de monitorização nunca chega ao servidor e só é alterada no Sensor Readout dos computadores participantes.</p>
 <h2 id="network-tools">Ferramentas de rede</h2><p>Use <code>Opções</code> &gt; <code>Ferramentas de rede...</code> ou <code>Ctrl+Shift+T</code> para consultar um endereço IP ou nome de anfitrião. O Sensor Readout resolve DNS, classifica endereços IPv4 e IPv6, tenta a resolução DNS inversa e pode enviar quatro pedidos de ping para mostrar latência e perda de pacotes. Quando introduz um endereço IP literal e o DNS inverso devolve um nome de anfitrião, o Sensor Readout também resolve esse nome e lista os endereços IPv4 e IPv6 relacionados num ramo separado. Para cada endereço público resolvido, pode mostrar fornecedor, organização, sistema autónomo, tipo de ligação e localização aproximada no ramo desse endereço, através do mesmo serviço online usado pela categoria Rede.</p><p>As Ferramentas de rede só são executadas quando solicitado. Endereços privados, locais, de loopback, link-local e de uso especial não são enviados ao serviço de metadados online. Não testa a velocidade da ligação, não analisa portas, não consulta em segundo plano e não guarda um histórico. A falta de resposta ao ping não prova que um anfitrião esteja offline, porque alguns sistemas e redes bloqueiam o ping.</p>
 <h2 id="disk-activity-sounds">Sons de atividade dos discos</h2>
+<p>A escuta começa sem esperar por um novo inventário de discos. Os cliques de cada disco configurado ouvem-se assim que o Sensor Readout o identifica e o Windows comunica uma leitura ou escrita.</p>
 <p>Os sons de atividade permitem ouvir os acessos aos discos locais sem acompanhar as leituras. As leituras produzem cliques mais agudos e as escritas, mais graves. Ao copiar ficheiros entre dois discos físicos, por exemplo, pode colocar o disco de origem à esquerda e o de destino à direita para os distinguir. As letras de unidade de um mesmo disco físico partilham as definições de som.</p>
 <h3>Iniciar a escuta</h3>
 <ol>

@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Versión actual: 6.6.3.</p>
+<p>Versión actual: 6.6.4.</p>
 <p><strong>Aviso importante sobre la actualización:</strong> Si usa la versión 6.0.0 o 6.1.0, descargue manualmente la versión actual una sola vez. Esas dos versiones no pueden completar su propia actualización firmada porque al actualizador temporal le faltaba un archivo de programa necesario. Se conservan sus ajustes y las actualizaciones automáticas posteriores vuelven a funcionar con normalidad.</p>
 <p>Sensor Readout es una utilidad de Windows para leer sensores de hardware y controlar ventiladores compatibles con una interfaz pensada primero para teclado y lectores de pantalla.</p>
 <p>A la izquierda muestra categoras principales, a la derecha una vista de rbol con lecturas agrupadas por dispositivo o finalidad, y los comandos comunes estn en una barra de mens normal.</p>
@@ -53,6 +53,7 @@
 <li><a href="#credits">Crditos</a></li>
 </ul>
 <h2 id="changelog">Cambios</h2>
+<h3>6.6.4</h3><ul><li>Corregido: un disco lento ya no retrasa el aviso de inicio ni los clics de los demás discos.</li></ul>
 <h3>6.6.3</h3><ul><li>Corregido: al importar perfiles de atajos hablados, se pueden restaurar las combinaciones disponibles.</li><li>Añadido: los atajos hablados se pueden exportar directamente desde su pestaña.</li></ul>
 <h3>6.6.2</h3><ul><li>Añadido: tonos de lectura y escritura ajustables por separado para cada disco físico.</li></ul>
 <h3>6.6.1</h3><ul><li>Corregido: los sonidos de actividad de disco ya no se silencian durante sesiones largas por un desfase entre relojes.</li><li>Mejorado: los clics del disco son más cortos y se separan las lecturas y escrituras cercanas para que se oigan ambas.</li><li>Mejorado: las lecturas habladas de un equipo remoto identificado empiezan por su nombre, sin repetir «Equipo remoto».</li></ul>
@@ -1108,6 +1109,7 @@
 <p>El servidor Linux independiente activa de forma predeterminada las actualizaciones automáticas verificadas. Su comando <code>sudo sensor-readout-server-control setup</code> permite cambiar con seguridad la dirección de escucha, el puerto, la dirección accesible para los clientes, el tiempo de espera, la retención de equipos inactivos, la opción de actualización automática o el token de acceso al servidor. Después comprueba el servicio y restaura la configuración anterior si falla. Las actualizaciones del servidor usan su propio canal estable <code>server-vX.Y.Z</code> y el archivo exacto <code>SensorReadout-Server-X.Y.Z.zip</code>; el servidor ignora las versiones de Windows y el actualizador de Windows ignora las versiones del servidor. Ambos actualizadores requieren el resumen SHA-256 esperado y una firma RSA válida de Sensor Readout antes de sustituir archivos. La contraseña de supervisión nunca llega al servidor y solo se cambia en Sensor Readout en los equipos participantes.</p>
 <h2 id="network-tools">Herramientas de red</h2><p>Usa <code>Opciones</code> &gt; <code>Herramientas de red...</code> o <code>Ctrl+Mayús+T</code> para consultar una dirección IP o un nombre de host. Sensor Readout resuelve DNS, clasifica direcciones IPv4 e IPv6, intenta la resolución DNS inversa y puede enviar cuatro solicitudes de ping para mostrar la latencia y la pérdida de paquetes. Cuando introduces una dirección IP literal y el DNS inverso devuelve un nombre de host, Sensor Readout también resuelve ese nombre y enumera sus direcciones IPv4 e IPv6 relacionadas en una rama separada. Para cada dirección pública resuelta, puede mostrar el proveedor, la organización, el sistema autónomo, el tipo de conexión y la ubicación aproximada dentro de la rama de esa dirección, mediante el mismo servicio de consulta en línea que utiliza la categoría Red.</p><p>Herramientas de red solo se ejecuta cuando se solicita. Las direcciones privadas, locales, de bucle local, de vínculo local y de uso especial no se envían al servicio de metadatos en línea. No prueba la velocidad de la conexión, no escanea puertos, no sondea en segundo plano y no guarda un historial de consultas. La ausencia de respuesta a un ping no demuestra que un host esté desconectado, ya que algunos sistemas y redes bloquean el ping.</p>
 <h2 id="disk-activity-sounds">Sonidos de actividad de disco</h2>
+<p>La escucha comienza sin esperar a un nuevo inventario de discos. Se oyen los clics de cada disco configurado en cuanto Sensor Readout lo identifica y Windows notifica lecturas o escrituras.</p>
 <p>Los sonidos de actividad permiten oír lo que hacen los discos locales sin tener que mirar las lecturas. Las lecturas producen clics más agudos y las escrituras, más graves. Al copiar archivos entre dos discos físicos, por ejemplo, puede situar el origen a la izquierda y el destino a la derecha para distinguirlos. Varias letras de un mismo disco físico comparten los mismos ajustes de sonido.</p>
 <h3>Iniciar la escucha</h3>
 <ol>

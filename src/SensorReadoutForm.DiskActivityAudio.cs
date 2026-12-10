@@ -15,7 +15,8 @@ public sealed partial class SensorReadoutForm
     private const int DiskTopologySettleMilliseconds = 400;
     private CancellationTokenSource diskAudioStop;
     private DiskActivityAudio diskAudioEngine;
-    private Dictionary<string, int> diskAudioIndexes;
+    private readonly Dictionary<string, int> diskAudioIndexes = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> diskAudioPendingNumbers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     private IntPtr diskAudioNotification;
     private int diskAudioTopologyRevision;
     private Task diskAudioWorker;
@@ -111,7 +112,12 @@ public sealed partial class SensorReadoutForm
 
     private static string DiskActivityDeviceKey(PhysicalStorageDevice disk)
     {
-        return Sha256Hex(disk.PnpDeviceId.Trim().ToUpperInvariant());
+        return DiskActivityDeviceKey(disk.PnpDeviceId);
+    }
+
+    private static string DiskActivityDeviceKey(string instanceId)
+    {
+        return Sha256Hex(instanceId.Trim().ToUpperInvariant());
     }
 
     private void ToggleDiskActivityAudio()
@@ -126,7 +132,8 @@ public sealed partial class SensorReadoutForm
         }
     }
 
-    private async void StartDiskActivityAudio(bool notifyToggle)
+    private async void StartDiskActivityAudio(bool notifyToggle,
+        Action<DiskActivityAudio, CancellationToken, Action> runTrace = null, Action refreshDevices = null)
     {
         if (diskAudioStop != null || diskAudioClosing)
         {
@@ -138,51 +145,38 @@ public sealed partial class SensorReadoutForm
             return;
         }
 
-        var configured = CloneDiskActivitySounds(settings.DiskActivitySounds);
-        if (!configured.Values.Any(s => s.Enabled))
+        if (!settings.DiskActivitySounds.Values.Any(s => s != null && s.Enabled))
         {
             ReportNoDiskActivityDevices(notifyToggle);
             return;
         }
 
         var stop = new CancellationTokenSource();
-        var topologyAtStart = diskAudioTopologyRevision;
         diskAudioStop = stop;
         SetDiskActivityStatus("diskAudio.starting", "Starting disk activity sounds...", false);
-        var notifyStarted = new Progress<Tuple<DiskActivityAudio, PhysicalStorageDevice[]>>(started =>
+        var engine = new DiskActivityAudio(new Dictionary<int, DiskSoundSetting>());
+        IProgress<DiskActivityAudio> notifyStarted = new Progress<DiskActivityAudio>(started =>
         {
-            if (ReferenceEquals(diskAudioStop, stop) && !stop.IsCancellationRequested && !diskAudioClosing)
-            {
-                diskAudioEngine = started.Item1;
-                if (topologyAtStart == diskAudioTopologyRevision)
-                    ApplyDiskActivityDeviceMap(started.Item2);
-                else
-                    RefreshDiskActivityDeviceMap();
-                RememberDiskActivityListening(true);
-                SetDiskActivityStatus("diskAudio.on", "Disk activity sounds on.", false);
-                if (notifyToggle) NotifyDiskActivityToggle();
-            }
+            if (!ReferenceEquals(diskAudioStop, stop) || stop.IsCancellationRequested || diskAudioClosing) return;
+
+            diskAudioEngine = started;
+            foreach (var pair in diskAudioIndexes)
+                ApplyDiskActivityMix(pair.Key, pair.Value);
+
+            RememberDiskActivityListening(true);
+            SetDiskActivityStatus("diskAudio.on", "Disk activity sounds on.", false);
+            if (notifyToggle) NotifyDiskActivityToggle();
+            if (refreshDevices == null) RefreshDiskActivityDeviceMap();
+            else refreshDevices();
         });
-        var hasDisks = false;
         try
         {
             diskAudioWorker = Task.Factory.StartNew(() =>
             {
-                var devices = FindDiskActivityDevices();
-                var disks = ResolveDiskActivityDevices(devices, configured);
-                hasDisks = disks.Count != 0;
-                if (hasDisks)
-                {
-                    // Wait for the UI to confirm that the inventory has not been invalidated by hotplug.
-                    var engine = new DiskActivityAudio(new Dictionary<int, DiskSoundSetting>());
-                    engine.Run(stop.Token, () => ((IProgress<Tuple<DiskActivityAudio, PhysicalStorageDevice[]>>)notifyStarted).Report(Tuple.Create(engine, devices)));
-                }
+                if (runTrace == null) engine.Run(stop.Token, () => notifyStarted.Report(engine));
+                else runTrace(engine, stop.Token, () => notifyStarted.Report(engine));
             }, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             await diskAudioWorker;
-            if (!hasDisks && !stop.IsCancellationRequested && !diskAudioClosing)
-            {
-                ReportNoDiskActivityDevices(notifyToggle);
-            }
         }
         catch (OperationCanceledException)
         {
@@ -200,15 +194,8 @@ public sealed partial class SensorReadoutForm
             diskAudioWorker = null;
             diskAudioStop = null;
             diskAudioEngine = null;
-            diskAudioIndexes = null;
-            var cancelled = stop.IsCancellationRequested;
             stop.Dispose();
-            if (!diskAudioClosing)
-            {
-                UpdateDiskActivityDialog();
-                if (!hasDisks && !cancelled && topologyAtStart != diskAudioTopologyRevision && settings.DiskActivityListening)
-                    RefreshDiskActivityDeviceMap();
-            }
+            if (!diskAudioClosing) UpdateDiskActivityDialog();
         }
     }
 
@@ -274,42 +261,92 @@ public sealed partial class SensorReadoutForm
 
     private void CheckDiskActivityDeviceChange(Message message)
     {
-        if (!diskAudioClosing && settings != null && (diskAudioStop != null || settings.DiskActivityListening) &&
-            DiskInterfaceNotifications.IsDiskChange(message, diskAudioNotification != IntPtr.Zero))
-        {
-            // Leave the trace running, but silence the old indexes before Windows can reuse them.
-            diskAudioIndexes = null;
-            if (diskAudioEngine != null)
-                diskAudioEngine.UpdateMix(new Dictionary<int, DiskSoundSetting>());
-            RefreshDiskActivityDeviceMap();
-        }
+        if (diskAudioClosing || settings == null ||
+            !DiskInterfaceNotifications.IsDiskChange(message, diskAudioNotification != IntPtr.Zero)) return;
+
+        // A disconnected disk's number can be reused, even while listening is off.
+        diskAudioTopologyRevision++;
+        diskAudioIndexes.Clear();
+        diskAudioPendingNumbers.Clear();
+        if (diskAudioEngine != null)
+            diskAudioEngine.UpdateMix(new Dictionary<int, DiskSoundSetting>());
+        if (diskAudioEngine != null || (diskAudioStop == null && settings.DiskActivityListening))
+            RefreshDiskActivityDeviceMap(settle: true);
     }
 
-    private void ApplyDiskActivityDeviceMap(PhysicalStorageDevice[] devices)
+    private void ApplyDiskActivityMix(string key, int index)
     {
-        diskAudioIndexes = devices.GroupBy(DiskActivityDeviceKey)
-            .ToDictionary(group => group.Key, group => group.First().Index, StringComparer.OrdinalIgnoreCase);
-        diskAudioEngine.UpdateMix(ResolveDiskActivityDevices(devices, settings.DiskActivitySounds));
+        DiskSoundSetting mix;
+        if (diskAudioEngine != null && !diskAudioStop.IsCancellationRequested &&
+            settings.DiskActivitySounds.TryGetValue(key, out mix) && mix != null)
+            diskAudioEngine.UpdateDiskMix(index, mix);
     }
 
-    private async void RefreshDiskActivityDeviceMap()
+    private void RememberDiskActivityDeviceNumber(string key, int index)
     {
-        var revision = ++diskAudioTopologyRevision;
-        await Task.Delay(DiskTopologySettleMilliseconds);
-        if (diskAudioClosing || diskAudioTopologyRevision != revision) return;
+        if (diskAudioIndexes.ContainsKey(key) || diskAudioIndexes.ContainsValue(index)) return;
+        diskAudioIndexes.Add(key, index);
+        ApplyDiskActivityMix(key, index);
+    }
+
+    private async void RefreshDiskActivityDeviceMap(bool settle = false,
+        Func<Dictionary<string, string>> findPaths = null, Func<string, int?> findNumber = null)
+    {
+        var revision = diskAudioTopologyRevision;
+        if (settle) await Task.Delay(DiskTopologySettleMilliseconds);
+        if (diskAudioClosing || revision != diskAudioTopologyRevision) return;
         if (diskAudioStop == null)
         {
-            if (settings.DiskActivityListening) StartDiskActivityAudio(false);
+            if (settle && settings.DiskActivityListening) StartDiskActivityAudio(false);
             return;
         }
+        if (diskAudioEngine == null || diskAudioStop.IsCancellationRequested) return;
 
-        var engine = diskAudioEngine;
-        var session = diskAudioStop;
-        if (engine == null || session.IsCancellationRequested) return;
-        var devices = await Task.Run(() => FindDiskActivityDevices());
-        if (!diskAudioClosing && diskAudioTopologyRevision == revision &&
-            ReferenceEquals(diskAudioStop, session) && !session.IsCancellationRequested)
-            ApplyDiskActivityDeviceMap(devices);
+        if (!settings.DiskActivitySounds.Any(pair => pair.Value != null && pair.Value.Enabled &&
+            !diskAudioIndexes.ContainsKey(pair.Key) && !diskAudioPendingNumbers.Contains(pair.Key))) return;
+        try
+        {
+            var paths = await Task.Run(findPaths ?? FindDiskActivityDevicePaths);
+            if (diskAudioClosing || revision != diskAudioTopologyRevision ||
+                diskAudioEngine == null || diskAudioStop.IsCancellationRequested) return;
+
+            var lookups = new List<Task>();
+            foreach (var pair in paths)
+            {
+                DiskSoundSetting mix;
+                if (!diskAudioIndexes.ContainsKey(pair.Key) && settings.DiskActivitySounds.TryGetValue(pair.Key, out mix) &&
+                    mix != null && mix.Enabled && diskAudioPendingNumbers.Add(pair.Key))
+                    lookups.Add(ResolveDiskActivityDeviceNumber(pair.Key, pair.Value, revision, findNumber ?? GetDiskInterfaceNumber));
+            }
+            await Task.WhenAll(lookups);
+        }
+        catch (Exception ex)
+        {
+            if (!diskAudioClosing) LogMessage("Debug", "Disk activity device mapping failed: " + ex.Message);
+        }
+    }
+
+    private static Dictionary<string, string> FindDiskActivityDevicePaths()
+    {
+        var paths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var disk in DiskDeviceInterfaces.GetPresent())
+            paths[DiskActivityDeviceKey(disk.Value)] = disk.Key;
+        return paths;
+    }
+
+    private async Task ResolveDiskActivityDeviceNumber(string key, string path, int revision, Func<string, int?> findNumber)
+    {
+        try
+        {
+            // A driver may delay even a metadata request. Resolve each configured disk independently.
+            var index = await Task.Run(() => findNumber(path));
+            if (!diskAudioClosing && revision == diskAudioTopologyRevision && index.HasValue)
+                RememberDiskActivityDeviceNumber(key, index.Value);
+        }
+        finally
+        {
+            if (revision == diskAudioTopologyRevision) diskAudioPendingNumbers.Remove(key);
+        }
     }
 
     private void StopDiskActivityForShutdown()
@@ -455,7 +492,7 @@ public sealed partial class SensorReadoutForm
                 selected.WritePitchPercent = writePitch.Value;
                 settings.DiskActivitySounds[selectedKey] = selected.Copy();
                 int diskNumber;
-                if (diskAudioIndexes != null && !diskAudioStop.IsCancellationRequested &&
+                if (diskAudioEngine != null && !diskAudioStop.IsCancellationRequested &&
                     diskAudioIndexes.TryGetValue(selectedKey, out diskNumber))
                 {
                     diskAudioEngine.UpdateDiskMix(diskNumber, selected);
@@ -492,7 +529,12 @@ public sealed partial class SensorReadoutForm
                 }
                 showMix();
             };
-            enabled.CheckedChanged += delegate { readMix(); };
+            enabled.CheckedChanged += delegate
+            {
+                readMix();
+                if (!loading && selected != null && selected.Enabled && !diskAudioIndexes.ContainsKey(selectedKey))
+                    RefreshDiskActivityDeviceMap();
+            };
             readPitch.ValueChanged += delegate { readMix(); };
             writePitch.ValueChanged += delegate { readMix(); };
             pan.ValueChanged += delegate
@@ -579,6 +621,7 @@ public sealed partial class SensorReadoutForm
             showMix();
             dialog.Shown += async delegate
             {
+                var revision = diskAudioTopologyRevision;
                 var found = await Task.Run(() => Tuple.Create(FindDiskActivityDevices(), FindDiskActivityDriveLetters()));
                 if (dialog.IsDisposed || !dialog.Visible) return;
                 devices = found.Item1.OrderBy(d => !found.Item2.ContainsKey(d.Index))
@@ -586,6 +629,8 @@ public sealed partial class SensorReadoutForm
                     .ThenBy(d => d.Index).ToArray();
                 foreach (var disk in devices)
                 {
+                    if (revision == diskAudioTopologyRevision)
+                        RememberDiskActivityDeviceNumber(DiskActivityDeviceKey(disk), disk.Index);
                     diskList.Items.Add(DiskActivityDriveLabel(disk, found.Item2));
                 }
                 if (diskList.Items.Count > 0) diskList.SelectedIndex = 0;

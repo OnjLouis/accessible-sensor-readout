@@ -10,7 +10,6 @@ internal static class DiskInterfaceNotifications
     private const int DeviceRemovalComplete = 0x8004;
     private const int DeviceInterface = 5;
     private const int Volume = 2;
-    private static readonly Guid DiskInterface = new Guid("53f56307-b6bf-11d0-94f2-00a0c91efb8b");
     private static readonly int FilterSize = Marshal.SizeOf(typeof(DeviceInterfaceFilter));
 
     [StructLayout(LayoutKind.Sequential)]
@@ -31,7 +30,7 @@ internal static class DiskInterfaceNotifications
 
     internal static IntPtr Register(IntPtr window)
     {
-        var filter = new DeviceInterfaceFilter { Size = FilterSize, Type = DeviceInterface, InterfaceClass = DiskInterface };
+        var filter = new DeviceInterfaceFilter { Size = FilterSize, Type = DeviceInterface, InterfaceClass = DiskDeviceInterfaces.ClassId };
         return RegisterDeviceNotification(window, ref filter, 0);
     }
 
@@ -45,7 +44,7 @@ internal static class DiskInterfaceNotifications
         if (data == IntPtr.Zero || Marshal.ReadInt32(data) < FilterSize || Marshal.ReadInt32(data, sizeof(int)) != DeviceInterface)
             return false;
         var filter = (DeviceInterfaceFilter)Marshal.PtrToStructure(data, typeof(DeviceInterfaceFilter));
-        return filter.InterfaceClass == DiskInterface;
+        return filter.InterfaceClass == DiskDeviceInterfaces.ClassId;
     }
 
     internal static bool IsVolumeChange(Message message)

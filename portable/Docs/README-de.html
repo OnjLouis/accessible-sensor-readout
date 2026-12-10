@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Aktuelle Version: 6.6.3.</p>
+<p>Aktuelle Version: 6.6.4.</p>
 <p><strong>Wichtiger Update-Hinweis:</strong> Wenn Sie Version 6.0.0 oder 6.1.0 verwenden, laden Sie die aktuelle Version einmal manuell herunter. Diese beiden Versionen können ihr eigenes signiertes Update nicht abschließen, weil im temporären Aktualisierungsprogramm eine erforderliche Programmdatei fehlte. Ihre Einstellungen bleiben erhalten, und spätere automatische Updates funktionieren wieder normal.</p>
 <p>Sensor Readout ist ein Windows-Werkzeug zum Lesen von Hardware-Sensoren und zum Steuern unterstützter Lüfter. Die Oberfläche ist zuerst für Tastatur und Screenreader gebaut.</p>
 <p>Links stehen die Hauptbereiche, rechts eine Baumansicht mit Messwerten nach Gerät oder Zweck. Die wichtigsten Befehle liegen in einer normalen Menüleiste.</p>
@@ -53,6 +53,7 @@
 <li><a href="#credits">Credits</a></li>
 </ul>
 <h2 id="changelog">Änderungen</h2>
+<h3>6.6.4</h3><ul><li>Behoben: Ein langsamer Datenträger verzögert weder die Startmeldung noch die Klicks anderer Datenträger.</li></ul>
 <h3>6.6.3</h3><ul><li>Behoben: Beim Import gesprochener Hotkey-Profile lassen sich freie Tastenkombinationen wiederherstellen.</li><li>Neu: Gesprochene Hotkeys können direkt aus dem Tab Hotkeys exportiert werden.</li></ul>
 <h3>6.6.2</h3><ul><li>Neu: Getrennte Tonhöhen für Lese- und Schreibklicks pro physischem Laufwerk.</li></ul>
 <h3>6.6.1</h3><ul><li>Behoben: Laufwerksgeräusche verstummen bei längerer Wiedergabe nicht mehr durch das Auseinanderlaufen der Zeitgeber.</li><li>Verbessert: Kürzere Laufwerksgeräusche und ein kurzer Abstand zwischen Lese- und Schreibtönen machen beide hörbar.</li><li>Verbessert: Bei angesagten Messwerten eines benannten entfernten Computers wird nur der Name vorangestellt.</li></ul>
@@ -1116,6 +1117,7 @@
 <p>Der separate Linux-Server aktiviert standardmäßig geprüfte automatische Aktualisierungen. Mit dem Befehl <code>sudo sensor-readout-server-control setup</code> können Abhöradresse, Port, erreichbare Clientadresse, Anfragezeitlimit, Aufbewahrung inaktiver Computer, automatische Aktualisierungen und Server-Zugriffstoken sicher geändert werden. Anschließend werden Dienstzustand und Version geprüft; bei einem Fehler werden die bisherigen Einstellungen wiederhergestellt. Server-Aktualisierungen verwenden ausschließlich den eigenen stabilen Kanal <code>server-vX.Y.Z</code> und das exakte Archiv <code>SensorReadout-Server-X.Y.Z.zip</code>. Server und Windows-Programm ignorieren jeweils den Aktualisierungskanal des anderen. Beide Updater erfordern die erwartete SHA-256-Prüfsumme und eine gültige Sensor Readout-RSA-Signatur, bevor sie Dateien ersetzen. Das Überwachungskennwort erreicht den Server nie und wird deshalb nur in Sensor Readout auf den teilnehmenden Computern geändert.</p>
 <h2 id="network-tools">Netzwerkwerkzeuge</h2><p>Verwenden Sie <code>Optionen</code> &gt; <code>Netzwerkwerkzeuge...</code> oder <code>Strg+Umschalt+T</code>, um eine IP-Adresse oder einen Hostnamen nachzuschlagen. Sensor Readout löst DNS auf, klassifiziert IPv4- und IPv6-Adressen, versucht eine umgekehrte DNS-Auflösung und kann vier Ping-Anfragen senden, um Latenz und Paketverlust anzuzeigen. Wenn Sie eine IP-Adresse direkt eingeben und Reverse-DNS einen Hostnamen zurückgibt, löst Sensor Readout auch diesen Namen auf und listet die zugehörigen IPv4- und IPv6-Adressen in einem eigenen Zweig auf. Für jede aufgelöste öffentliche Adresse können Anbieter, Organisation, autonomes System, Verbindungstyp und ungefährer Standort innerhalb ihres Zweigs aus demselben Online-Nachschlagedienst wie in der Netzwerk-Kategorie angezeigt werden.</p><p>Die Netzwerkwerkzeuge laufen nur auf ausdrücklichen Befehl. Private, lokale, Loopback-, Link-Local- und Sonderadressen werden nicht an den Online-Metadatendienst gesendet. Es werden keine Geschwindigkeitstests oder Portscans durchgeführt, keine Hintergrundabfragen ausgeführt und kein Abfrageverlauf gespeichert. Eine ausbleibende Ping-Antwort beweist nicht, dass ein Host offline ist, da manche Systeme und Netzwerke Ping blockieren.</p>
 <h2 id="disk-activity-sounds">Laufwerksgeräusche</h2>
+<p>Das Abhören startet, ohne auf eine erneute Erfassung der Datenträger zu warten. Sobald Sensor Readout einen konfigurierten Datenträger erkannt hat und Windows Lese- oder Schreibaktivität meldet, sind seine Klicks zu hören.</p>
 <p>Mit Laufwerksgeräuschen hören Sie Zugriffe auf lokale Datenträger, ohne die Messwerte im Blick behalten zu müssen. Lesezugriffe klingen höher, Schreibzugriffe tiefer. Beim Kopieren zwischen zwei physischen Laufwerken können Sie zum Beispiel die Quelle links und das Ziel rechts hören. Mehrere Laufwerksbuchstaben auf demselben Datenträger nutzen dieselben Klangeinstellungen.</p>
 <h3>Wiedergabe starten</h3>
 <ol>
