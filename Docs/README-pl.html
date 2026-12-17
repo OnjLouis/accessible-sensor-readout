@@ -8,7 +8,7 @@
 <body>
 <main>
 <h1>Sensor Readout</h1>
-<p>Wersja programu: 6.6.4.</p>
+<p>Wersja programu: 6.6.5.</p>
 <p>Polski podręcznik rozszerzony na podstawie materiałów przesłanych przez Pawła Podolskiego. Materiał jest opracowaniem społecznościowym i nie każda funkcja została przetestowana w działającym programie z NVDA. W razie rozbieżności sprawdź także <a href="README-en.html">aktualny podręcznik angielski</a>.</p>
 <p>Polski podręcznik rozszerzony</p>
 <p>Obsługa programu, klawiatura i NVDA, diagnostyka, raporty, monitorowanie zdalne, administracja Linux i wtyczki.</p>
@@ -91,6 +91,7 @@
 <li class="subsection"><a href="#58-licencja-mit-przekad-informacyjny">58. Licencja MIT: przekład informacyjny</a></li>
 </ul></nav>
 <h2 id="changelog">Zmiany w tej wersji</h2>
+<h3>6.6.5</h3><ul><li>Dodano: opcjonalna wtyczka z odczytami prędkości wentylatorów i temperatur Minisforum UM790 Pro.</li></ul>
 <h3>6.6.4</h3><ul><li>Naprawiono: wolny dysk nie opóźnia już potwierdzenia rozpoczęcia nasłuchiwania ani kliknięć pozostałych dysków.</li></ul>
 <h3>6.6.3</h3><ul><li>Naprawiono: podczas importu profili odczytu można przywrócić dostępne skróty klawiaturowe.</li><li>Dodano: skróty odczytu można eksportować bezpośrednio z karty skrótów.</li></ul>
 <h3>6.6.2</h3><ul><li>Dodano osobne ustawienia wysokości kliknięć odczytu i zapisu dla każdego dysku fizycznego.</li></ul>
@@ -374,6 +375,7 @@ winget install --id namazso.PawnIO -e --source winget</code></pre>
 <p>Wzorce są początkowo niezaznaczone; włącz świadomie te, które pasują, i sprawdź progi, dźwięk oraz odstęp. Nie traktuj każdego progu wzorca jako indywidualnie dobranego zalecenia dla konkretnego sprzętu.</p>
 <p>Folder Sounds zawiera m.in. SR01.wav i SR02.wav. Można dołożyć własne zwykłe pliki WAV. Wszystkie listy wyboru dźwięku korzystają z tego folderu: start i zamknięcie, alarmy, diagnostyka, aktualizacje oraz profile wentylatorów.</p>
 <h3 id="14-wtyczki-sprzetowe">14. Wtyczki sprzętowe</h3>
+<p>Opcjonalna wtyczka Minisforum UM790 Pro pokazuje prędkości obu wentylatorów i dwie temperatury kontrolera wbudowanego. Obsługuje sprawdzoną płytę F7BSC z BIOS-em 1.09 i EC 2.6. Zainstaluj PawnIO 2.x i włącz wtyczkę w preferencjach. Wentylatorami steruje oprogramowanie układowe.</p>
 <p>Preferences &gt; Plug-Ins pokazuje zainstalowane rozszerzenia i wyjaśnia, co robią. Są domyślnie wyłączone; także import ZIP nie oznacza ich uruchomienia. Włączaj tylko zaufane wtyczki dobrane do sprzętu. [S1, S2]</p>
 <p>Włączona wtyczka może dodać do Help strony Dell Command | Monitor, G-Helper, HP Support Assistant, Huawei PC Manager, OMEN Gaming Hub, Lenovo Vantage, Lenovo System Update, Framework BIOS and Drivers albo Framework Control.</p>
 <p>HP Hardware Support jest eksperymentalnym rozszerzeniem tylko do odczytu, przeznaczonym do diagnostyki testowej HP, OMEN i Victus. Dell Latitude Support również jest tylko do odczytu i służy diagnostyce Latitude.</p>

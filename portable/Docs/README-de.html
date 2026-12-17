@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Aktuelle Version: 6.6.4.</p>
+<p>Aktuelle Version: 6.6.5.</p>
 <p><strong>Wichtiger Update-Hinweis:</strong> Wenn Sie Version 6.0.0 oder 6.1.0 verwenden, laden Sie die aktuelle Version einmal manuell herunter. Diese beiden Versionen können ihr eigenes signiertes Update nicht abschließen, weil im temporären Aktualisierungsprogramm eine erforderliche Programmdatei fehlte. Ihre Einstellungen bleiben erhalten, und spätere automatische Updates funktionieren wieder normal.</p>
 <p>Sensor Readout ist ein Windows-Werkzeug zum Lesen von Hardware-Sensoren und zum Steuern unterstützter Lüfter. Die Oberfläche ist zuerst für Tastatur und Screenreader gebaut.</p>
 <p>Links stehen die Hauptbereiche, rechts eine Baumansicht mit Messwerten nach Gerät oder Zweck. Die wichtigsten Befehle liegen in einer normalen Menüleiste.</p>
@@ -53,6 +53,7 @@
 <li><a href="#credits">Credits</a></li>
 </ul>
 <h2 id="changelog">Änderungen</h2>
+<h3>6.6.5</h3><ul><li>Hinzugefügt: Optionales Plug-in für Lüfterdrehzahlen und Temperaturen des Minisforum UM790 Pro.</li></ul>
 <h3>6.6.4</h3><ul><li>Behoben: Ein langsamer Datenträger verzögert weder die Startmeldung noch die Klicks anderer Datenträger.</li></ul>
 <h3>6.6.3</h3><ul><li>Behoben: Beim Import gesprochener Hotkey-Profile lassen sich freie Tastenkombinationen wiederherstellen.</li><li>Neu: Gesprochene Hotkeys können direkt aus dem Tab Hotkeys exportiert werden.</li></ul>
 <h3>6.6.2</h3><ul><li>Neu: Getrennte Tonhöhen für Lese- und Schreibklicks pro physischem Laufwerk.</li></ul>
@@ -1145,6 +1146,7 @@
 <p>
 <code>Einstellungen</code> &gt; <code>Start und Installation</code> enthält optionale Start- und Beenden-Klänge. Sensor Readout lädt WAV-Dateien aus dem Ordner <code>Sounds</code>. Die mitgelieferten Klänge heissen neutral <code>SR01.wav</code>, <code>SR02.wav</code> usw.; eigene Klänge können jeden normalen <code>.wav</code>-Dateinamen haben. Jeder Klang in diesem Ordner kann überall gewählt werden, wo Sensor Readout einen Klang anbietet, z. B. für Alarme, Start oder Beenden, Diagnose, Update-Hinweise und Lüfterprofil-Aktionen.</p>
 <h2 id="plug-ins">Plug-Ins</h2>
+<p>Das optionale Plug-in für den Minisforum UM790 Pro zeigt die Drehzahlen beider Lüfter und zwei Temperaturen des Embedded Controllers an. Unterstützt wird die getestete F7BSC-Platine mit BIOS 1.09 und EC 2.6. Installieren Sie PawnIO 2.x und aktivieren Sie das Plug-in in den Einstellungen. Die Firmware steuert die Lüfter.</p>
 <p>Corsair iCUE Link and PSU Support ist ein mitgeliefertes, optionales Plug-In für unterstützte Kühlgeräte am iCUE LINK Hub und digitale HXi/RMi-Netzteile. Es zeigt Pumpen- und Lüfterdrehzahlen, Flüssigkeits- oder Gerätetemperaturen, Netzteiltemperaturen, Lüfterdrehzahl, Eingangsspannung und Ausgangsleistung an und kann unterstützte Hub- und Netzteillüfter steuern. Beenden Sie Corsair iCUE vor dem Aktivieren, da iCUE die gemeinsame Corsair-Gerätesperre nicht verwendet. Die Überwachung neben HWiNFO oder Fan Control ist sicher, aber nur ein Programm sollte die Lüfter steuern. Das Plug-In schreibt erst beim Betätigen einer Lüftersteuerung, betreibt Pumpenkanäle nie unter 50 Prozent und stellt beim Beenden von Sensor Readout die automatische Steuerung von Hub und Netzteillüfter wieder her. Eine kurze Schutzfrist bewahrt die aktive Kühlung, wenn der gemeinsame Plug-In-Manager neu geladen wird. War eine manuelle Einstellung oder Lüfterkurve aktiv, merkt sich Sensor Readout diesen Steuerzustand über Neustarts und Updates hinweg, ohne Lüfterprozente im Plug-In-Ordner zu speichern.</p>
 <p>Einstellungen &gt; Plug-Ins listet installierte Hardware-Plug-Ins und beschreibt ihren Zweck. Plug-Ins sind vertrauenswuerdiger Code; aktivieren Sie nur Plug-Ins aus Quellen, denen Sie vertrauen.</p>
 <p>Installierte Plug-Ins sind standardmäßig deaktiviert. Der ZIP-Import kopiert ein Plug-In in den Ordner <code>Plug-Ins</code>, aktiviert es aber nicht automatisch.</p>

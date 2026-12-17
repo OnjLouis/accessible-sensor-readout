@@ -9,7 +9,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Versión actual: 6.6.4.</p>
+<p>Versión actual: 6.6.5.</p>
 <p><strong>Aviso importante sobre la actualización:</strong> Si usa la versión 6.0.0 o 6.1.0, descargue manualmente la versión actual una sola vez. Esas dos versiones no pueden completar su propia actualización firmada porque al actualizador temporal le faltaba un archivo de programa necesario. Se conservan sus ajustes y las actualizaciones automáticas posteriores vuelven a funcionar con normalidad.</p>
 <p>Sensor Readout es una utilidad de Windows para leer sensores de hardware y controlar ventiladores compatibles con una interfaz pensada primero para teclado y lectores de pantalla.</p>
 <p>A la izquierda muestra categoras principales, a la derecha una vista de rbol con lecturas agrupadas por dispositivo o finalidad, y los comandos comunes estn en una barra de mens normal.</p>
@@ -53,6 +53,7 @@
 <li><a href="#credits">Crditos</a></li>
 </ul>
 <h2 id="changelog">Cambios</h2>
+<h3>6.6.5</h3><ul><li>Añadido: complemento opcional para las velocidades de los ventiladores y las temperaturas del Minisforum UM790 Pro.</li></ul>
 <h3>6.6.4</h3><ul><li>Corregido: un disco lento ya no retrasa el aviso de inicio ni los clics de los demás discos.</li></ul>
 <h3>6.6.3</h3><ul><li>Corregido: al importar perfiles de atajos hablados, se pueden restaurar las combinaciones disponibles.</li><li>Añadido: los atajos hablados se pueden exportar directamente desde su pestaña.</li></ul>
 <h3>6.6.2</h3><ul><li>Añadido: tonos de lectura y escritura ajustables por separado para cada disco físico.</li></ul>
@@ -1137,6 +1138,7 @@
 <p>
 <code>Preferencias</code> &gt; <code>Inicio e instalacion</code> incluye sonidos opcionales de inicio y salida. Sensor Readout carga WAV desde la carpeta <code>Sounds</code>. Los sonidos incluidos usan nombres neutros como <code>SR01.wav</code>, <code>SR02.wav</code>, etc.; los sonidos agregados por el usuario pueden tener cualquier nombre normal de archivo <code>.wav</code>. Cualquier sonido de la carpeta puede elegirse en cualquier lugar donde Sensor Readout ofrezca un sonido, incluidos alarmas, inicio o cierre, diagnosticos, avisos de actualizacion y acciones de perfiles de ventilador.</p>
 <h2 id="plug-ins">Plug-Ins</h2>
+<p>El complemento opcional para Minisforum UM790 Pro muestra la velocidad de ambos ventiladores y dos temperaturas del controlador integrado. Es compatible con la placa F7BSC probada, con BIOS 1.09 y EC 2.6. Instala PawnIO 2.x y activa el complemento en Preferencias. El firmware controla los ventiladores.</p>
 <p>Corsair iCUE Link and PSU Support es un complemento incluido y opcional para dispositivos de refrigeración compatibles del concentrador iCUE LINK y fuentes digitales HXi/RMi. Muestra velocidades de bombas y ventiladores, temperaturas del líquido o del dispositivo, temperaturas de la fuente, velocidad del ventilador, voltaje de entrada y potencia de salida, y puede controlar ventiladores compatibles del concentrador y la fuente. Cierre Corsair iCUE antes de activarlo porque iCUE no utiliza el bloqueo compartido de dispositivos Corsair. La supervisión junto a HWiNFO o Fan Control es segura, pero solo un programa debe controlar los ventiladores. El complemento no escribe nada hasta que se usa un control de ventilador, nunca hace funcionar los canales de bomba por debajo del 50 por ciento y devuelve el concentrador y el ventilador de la fuente al control automático cuando se cierra Sensor Readout. Un breve periodo de gracia protege la refrigeración activa cuando se recarga el administrador compartido de complementos. Si había una configuración manual o una curva activa, Sensor Readout recuerda ese estado entre reinicios y actualizaciones sin guardar porcentajes de ventilador en la carpeta del complemento.</p>
 <p>Preferencias &gt; Plug-Ins muestra los plug-ins de hardware instalados y explica qu hace cada uno. Los plug-ins son cdigo de confianza; active solo plug-ins de personas o proyectos en los que confe.</p>
 <p>Los plug-ins instalados empiezan desactivados. Importar un ZIP copia el plug-in a la carpeta <code>Plug-Ins</code>, pero no lo activa automticamente.</p>

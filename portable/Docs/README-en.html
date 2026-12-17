@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Current version: 6.6.4.</p>
+<p>Current version: 6.6.5.</p>
 <p><strong>Important update note:</strong> If you are running 6.0.0 or 6.1.0, download the current release manually once. Those two versions cannot complete their own signed update because the temporary updater omitted a required program file. Your settings are preserved, and later automatic updates work normally.</p>
 <h2 id="contents">Contents</h2>
 <ul>
@@ -49,6 +49,7 @@
 <li><a href="#license">License</a></li>
 </ul>
 <h2 id="changelog">Changelog</h2>
+<h3>6.6.5</h3><ul><li>Added: An optional Minisforum UM790 Pro plug-in for fan speeds and temperatures.</li></ul>
 <h3>6.6.4</h3><ul><li>Fixed: A slow disk no longer holds up start feedback or clicks from other disks.</li></ul>
 <h3>6.6.3</h3><ul><li>Fixed: Spoken hotkey imports can restore available shortcuts.</li><li>Added: Export only spoken hotkeys directly from the Hotkeys tab.</li></ul>
 <h3>6.6.2</h3><ul><li>Added: Set separate read and write click pitches for each physical disk.</li></ul>
@@ -1259,6 +1260,7 @@
 <p>Leave <strong>Repeat after cooldown</strong> unchecked for one warning while a condition remains active, such as low disk health or long uptime. Further deterioration does not produce another warning in this mode. A valid reading outside the alarm condition re-arms it; missing or invalid readings do not. The cooldown remains the minimum time between warnings, including after recovery. Check the option for recurring reminders while the condition persists. New alarms and presets default to one-time warnings; existing and imported alarms retain their saved choice. Restarting Sensor Readout, changing an alarm, or disabling and re-enabling it allows a fresh warning. Alarms use this computer’s readings, not readings from an opened report or remote view.</p>
 <p>Preferences &gt; Startup and Install includes optional startup and shutdown sound choices. Sensor Readout loads WAV files from the <code>Sounds</code> folder. The bundled sounds use neutral names such as <code>SR01.wav</code>, <code>SR02.wav</code>, and so on, but user-added sounds can use any normal <code>.wav</code> file name. Any sound in the folder can be selected anywhere Sensor Readout offers a sound, including alarms, startup or shutdown, diagnostics, update alerts, and fan profile actions.</p>
 <h2 id="plug-ins">Plug-Ins</h2>
+<p>The optional Minisforum UM790 Pro plug-in reports both fan speeds and two embedded-controller temperatures. It supports the tested F7BSC board with BIOS 1.09 and EC 2.6. Install PawnIO 2.x and enable the plug-in in Preferences. The firmware controls the fans.</p>
 <p>Corsair iCUE Link and PSU Support is a bundled, opt-in plug-in for supported iCUE LINK Hub cooling devices and HXi/RMi digital power supplies. It shows pump and fan speeds, liquid or device temperatures, PSU temperatures, fan speed, input voltage, and output power, and can control supported hub and PSU fans. Close Corsair iCUE before enabling it because iCUE does not use the shared Corsair device guard. Monitoring alongside HWiNFO or Fan Control is safe, but only one program should drive the fans. The plug-in writes nothing until you use a fan control, never drives pump channels below 50 percent, and returns the hub and PSU fan to automatic control when Sensor Readout closes. A short grace period protects active cooling when the shared plug-in manager reloads. If a manual setting or fan curve was active, Sensor Readout remembers that control state across restarts and app updates without storing fan percentages in the plug-in folder.</p>
 <p>Preferences &gt; Plug-Ins lists installed hardware plug-ins and describes what each one does. Plug-ins are trusted code, so only enable plug-ins from people or projects you trust.</p>
 <p>Installed plug-ins are disabled by default. Importing a plug-in ZIP copies it into the <code>Plug-Ins</code> folder but still leaves it disabled until you check it yourself.</p>

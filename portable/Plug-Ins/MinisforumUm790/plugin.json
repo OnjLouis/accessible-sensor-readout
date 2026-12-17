@@ -1,0 +1,9 @@
+{
+  "id": "sensorreadout.minisforum.um790pro",
+  "name": "Minisforum UM790 Pro",
+  "version": "0.1.0",
+  "author": "Patryk (Pates2004)",
+  "description": "Reads the CPU and memory/storage fan speeds and embedded-controller temperatures on the tested UM790 Pro (F7BSC, BIOS 1.09, EC 2.6) using PawnIO.",
+  "assembly": "MinisforumUm790PlugIn.dll",
+  "type": "SensorReadout.MinisforumUm790.Um790PlugIn"
+}

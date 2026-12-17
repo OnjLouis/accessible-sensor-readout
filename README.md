@@ -1,6 +1,6 @@
 # Sensor Readout
 
-Current version: 6.6.4.
+Current version: 6.6.5.
 
 **Important update note:** If you are running 6.0.0 or 6.1.0, download the current release manually once. Those two versions cannot complete their own signed update because the temporary updater omitted a required program file. Your settings are preserved, and later automatic updates work normally.
 
@@ -433,6 +433,8 @@ Preferences > Startup and Install includes optional startup and shutdown sound c
 
 ## Plug-Ins
 
+The optional Minisforum UM790 Pro plug-in reports both fan speeds and two embedded-controller temperatures. It supports the tested F7BSC board with BIOS 1.09 and EC 2.6. Install PawnIO 2.x and enable the plug-in in Preferences. The firmware controls the fans.
+
 Preferences > Plug-Ins lists installed hardware plug-ins and describes what each one does. Plug-ins are trusted code, so only enable plug-ins from people or projects you trust.
 
 Installed plug-ins are disabled by default. Importing a plug-in ZIP copies it into the `Plug-Ins` folder but still leaves it disabled until you check it yourself.
@@ -722,6 +724,7 @@ Configuration and logging created by the app:
 - `Plug-Ins\AsusRog`: experimental optional Asus ROG plug-in. This plug-in includes its own notice and GPL text because it uses G-Helper-derived ACPI research.
 - `Plug-Ins\LenovoThinkPad`: experimental optional Lenovo/ThinkPad read-only plug-in.
 - `Plug-Ins\MsiLaptop`: experimental optional MSI laptop plug-in for MSI ACPI temperature, fan, and fan-control support where exposed.
+- `Plug-Ins\MinisforumUm790`: optional read-only Minisforum UM790 Pro fan and temperature plug-in.
 - `Plug-Ins\Corsair`: bundled optional Corsair iCUE LINK Hub and HXi/RMi digital power-supply monitoring and fan-control plug-in.
 - Users can add third-party plug-ins in their own subfolders.
 - `Docs\Plug-In-development.md`: plug-in SDK and manifest guide.
@@ -789,6 +792,10 @@ These tools are outside Sensor Readout; use the vendor or project pages and only
 Sensor Readout only reads these optional support paths unless a plug-in clearly says otherwise. It does not flash firmware or replace the laptop maker's own setup tools.
 
 ## Changelog
+
+### 6.6.5
+
+- Added: An optional Minisforum UM790 Pro plug-in for fan speeds and temperatures. Thanks to Patryk for contributing and testing it. ([#29](https://github.com/OnjLouis/accessible-sensor-readout/pull/29))
 
 ### 6.6.4
 
