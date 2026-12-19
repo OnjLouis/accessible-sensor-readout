@@ -661,10 +661,6 @@ public sealed partial class SensorReadoutForm : Form
     private void RefreshAfterSettingsTransferImport()
     {
         PruneAlarmTriggerStates(ActiveAlarmsByKey());
-        if (settings.RunAtStartup || settings.StartMinimizedToTray)
-        {
-            settings.TrayStatusEnabled = true;
-        }
 
         DisposePlugInManager();
         autoRefreshMenuItem.Checked = settings.AutoRefreshEnabled;

@@ -750,7 +750,7 @@ public sealed partial class SensorReadoutForm : Form
         AddCheckLine(lines, T("ui.Notification area status", "Notification area status"), settings.TrayStatusEnabled, settings.TrayStatusEnabled ? T("ui.Enabled", "Enabled") : T("ui.Disabled", "Disabled"));
         AddCheckLine(lines, T("ui.Show/hide hotkey", "Show/hide hotkey"), !string.IsNullOrWhiteSpace(settings.ShowHideHotKey), string.IsNullOrWhiteSpace(settings.ShowHideHotKey) ? T("ui.Not set", "Not set") : settings.ShowHideHotKey);
         AddCheckLine(lines, T("ui.Speak tray status hotkey", "Speak tray status hotkey"), !string.IsNullOrWhiteSpace(settings.SpeakTrayHotKey), string.IsNullOrWhiteSpace(settings.SpeakTrayHotKey) ? T("ui.Not set", "Not set") : settings.SpeakTrayHotKey);
-        AddCheckLine(lines, T("ui.Start minimized", "Start minimized"), !settings.StartMinimizedToTray || !string.IsNullOrWhiteSpace(settings.ShowHideHotKey), settings.StartMinimizedToTray ? T("ui.Enabled", "Enabled") : T("ui.Disabled", "Disabled"));
+        AddCheckLine(lines, T("ui.Start minimized", "Start minimized"), !settings.StartMinimizedToTray || !settings.TrayStatusEnabled || !string.IsNullOrWhiteSpace(settings.ShowHideHotKey), settings.StartMinimizedToTray ? T("ui.Enabled", "Enabled") : T("ui.Disabled", "Disabled"));
         AddCheckLine(lines, T("ui.Reports folder", "Reports folder"), System.IO.Directory.Exists(GetReportsFolderPath()), GetReportsFolderPath());
         AddCheckLine(lines, T("ui.Logs folder", "Logs folder"), System.IO.Directory.Exists(GetLogsFolderPath()), GetLogsFolderPath());
         lines.Add("");

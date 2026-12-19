@@ -8,7 +8,7 @@
 </head>
 <body>
 <h1>Sensor Readout</h1>
-<p>Current version: 6.6.5.</p>
+<p>Current version: 6.6.6.</p>
 <p><strong>Important update note:</strong> If you are running 6.0.0 or 6.1.0, download the current release manually once. Those two versions cannot complete their own signed update because the temporary updater omitted a required program file. Your settings are preserved, and later automatic updates work normally.</p>
 <h2 id="contents">Contents</h2>
 <ul>
@@ -49,6 +49,7 @@
 <li><a href="#license">License</a></li>
 </ul>
 <h2 id="changelog">Changelog</h2>
+<h3>6.6.6</h3><ul><li>Fixed: Turning off notification-area status stays in effect with Windows startup enabled. A minimized app uses the taskbar when its tray icon is hidden.</li></ul>
 <h3>6.6.5</h3><ul><li>Added: An optional Minisforum UM790 Pro plug-in for fan speeds and temperatures.</li></ul>
 <h3>6.6.4</h3><ul><li>Fixed: A slow disk no longer holds up start feedback or clicks from other disks.</li></ul>
 <h3>6.6.3</h3><ul><li>Fixed: Spoken hotkey imports can restore available shortcuts.</li><li>Added: Export only spoken hotkeys directly from the Hotkeys tab.</li></ul>
@@ -1209,7 +1210,7 @@
 <ul>
 <li>Install to this PC: copy the current portable folder to the Windows programs folder for this user, optionally create a desktop shortcut and enable Windows startup, close the current copy, and start the installed copy.</li>
 <li>Run at Windows startup: create or remove a Windows logon task for the current user. Sensor Readout uses a scheduled task so it can start reliably with the administrator rights it needs for hardware access.</li>
-<li>Start minimized to notification area: open directly to the tray instead of showing the main window.</li>
+<li>Start minimized to notification area: start in the tray when its icon is enabled, or minimize to the taskbar when the icon is hidden.</li>
 <li>Startup speech: choose whether Sensor Readout speaks when it starts and edit the spoken message.</li>
 <li>Startup and shutdown sounds: choose WAV files from the <code>Sounds</code> folder.</li>
 <li>Diagnostics feedback: choose whether diagnostics speak progress and play start/completion sounds.</li>
@@ -1218,7 +1219,7 @@
 <p>Sensor Readout can also be installed with Windows Package Manager when its community listing is available: <code>winget install --id OnjLouis.SensorReadout -e</code>. This signed, unattended path installs for the current user, creates Start menu and desktop shortcuts on first install, does not enable Windows startup, and does not launch the app unexpectedly. Upgrades preserve existing settings and user data. <code>winget uninstall --id OnjLouis.SensorReadout -e</code> removes the app without prompts while retaining <code>Config</code>, <code>Logs</code>, and <code>Reports</code>.</p>
 <p>When Sensor Readout is already running from the installed location, this button changes to <code>Uninstall from this PC...</code>. Uninstall removes the installed app files and shortcuts while leaving <code>Config</code>, <code>Logs</code>, and <code>Reports</code> in place. The same tab also has a desktop shortcut checkbox, so you can add or remove the desktop shortcut without reinstalling.</p>
 <p>Installed copies also appear in Windows Apps and Features / Programs and Features for the current user. Removing Sensor Readout from there opens the same uninstall flow as the Startup and Install tab, including the choice to keep or delete <code>Config</code>, <code>Logs</code>, and <code>Reports</code>. Portable copies are not listed there unless you choose Install to this PC.</p>
-<p>If startup is enabled, Sensor Readout also enables start-minimized behavior so configured tray readings are available after sign-in without leaving the main window in Alt+Tab.</p>
+<p>Enabling startup also enables minimized startup. The notification-area icon preference still applies.</p>
 <p>If Sensor Readout restarts after install or update and the main window does not appear, check whether Start minimized to notification area is enabled. Windows may also hide the tray icon until you allow it in Windows notification area or system tray settings. Showing the Sensor Readout tray icon lets you open the main window from that icon.</p>
 <h3>Hotkeys (<code>Ctrl+3</code>)</h3>
 <p>The Hotkeys tab controls notification-area speech and spoken hotkey profiles. Spoken hotkey profiles are sorted by assigned key, with unassigned profiles after assigned profiles. Hotkeys and Alarms both use <code>Alt+P</code> for Presets; Hotkeys uses <code>Alt+V</code> for Remove profile.</p>

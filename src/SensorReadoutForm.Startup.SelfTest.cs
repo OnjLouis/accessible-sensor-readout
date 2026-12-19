@@ -5,6 +5,56 @@ using System.Windows.Forms;
 
 public sealed partial class SensorReadoutForm : Form
 {
+    private void SelfTestTrayVisibilityWithMinimizedStartup()
+    {
+        var savedRunAtStartup = settings.RunAtStartup;
+        var savedStartMinimized = settings.StartMinimizedToTray;
+        var savedTrayStatus = settings.TrayStatusEnabled;
+        try
+        {
+            settings.RunAtStartup = true;
+            settings.StartMinimizedToTray = true;
+            settings.TrayStatusEnabled = true;
+            trayStatusMenuItem.Checked = true;
+            UpdateTrayStatus();
+            trayStatusMenuItem.PerformClick();
+            var reloaded = LoadSettings();
+            Require(!trayStatusMenuItem.Checked && !trayIcon.Visible && !reloaded.TrayStatusEnabled,
+                "Disabling tray status from Options was overridden while saving startup preferences.");
+            Require(reloaded.RunAtStartup && reloaded.StartMinimizedToTray,
+                "Disabling tray status changed the user's startup settings.");
+
+            using (var preferences = new PreferencesForm(settings, latestRows, LoadLanguageChoices(), "General"))
+            {
+                Require(!preferences.TrayStatusEnabled, "Preferences reopened with tray status enabled.");
+                var checkBox = (CheckBox)typeof(PreferencesForm).GetField("trayStatusCheckBox", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(preferences);
+                SetPrivateField(preferences, "loadingPreferences", false);
+                preferences.LivePreferencesSaved += delegate { ApplyLivePreferencesFromOpenDialog(preferences); };
+                checkBox.Checked = true;
+                Require(trayStatusMenuItem.Checked && trayIcon.Visible, "Enabling tray status from Preferences did not show the icon.");
+                checkBox.Checked = false;
+                ApplyPreferencesFromDialog(preferences, false, false);
+                Require(!trayStatusMenuItem.Checked && !trayIcon.Visible && !LoadSettings().TrayStatusEnabled,
+                    "Disabling tray status from Preferences was overridden on save.");
+            }
+
+            using (var restarted = new SensorReadoutForm(true))
+            {
+                Require(!restarted.settings.TrayStatusEnabled && !restarted.trayIcon.Visible && restarted.ShowInTaskbar,
+                    "Starting with --minimized re-enabled the tray icon or removed the taskbar entry.");
+            }
+        }
+        finally
+        {
+            settings.RunAtStartup = savedRunAtStartup;
+            settings.StartMinimizedToTray = savedStartMinimized;
+            settings.TrayStatusEnabled = savedTrayStatus;
+            trayStatusMenuItem.Checked = savedTrayStatus;
+            SaveSettings(settings);
+            UpdateTrayStatus();
+        }
+    }
+
     private void SelfTestStartupOwnership()
     {
         var savedStartup = settings.RunAtStartup;

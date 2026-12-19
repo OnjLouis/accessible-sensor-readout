@@ -708,10 +708,6 @@ public sealed partial class PreferencesForm : Form
         liveSettings.DiagnosticsPlaySounds = DiagnosticsPlaySounds;
         liveSettings.DiagnosticsStartSoundFile = DiagnosticsStartSoundFile;
         liveSettings.DiagnosticsCompleteSoundFile = DiagnosticsCompleteSoundFile;
-        if (liveSettings.RunAtStartup || liveSettings.StartMinimizedToTray)
-        {
-            liveSettings.TrayStatusEnabled = true;
-        }
         liveSettings.LoggingLevel = LoggingLevel;
         liveSettings.StartupSoundFile = StartupSoundFile;
         liveSettings.ShutdownSoundFile = ShutdownSoundFile;

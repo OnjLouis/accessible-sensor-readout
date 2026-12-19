@@ -8,7 +8,7 @@ using LibreHardwareMonitor.Hardware;
 
 public sealed partial class SensorReadoutForm : Form
 {
-    public const string AppVersion = "6.6.5";
+    public const string AppVersion = "6.6.6";
     private const string ProjectUrl = "https://github.com/OnjLouis/accessible-sensor-readout";
     private const string DefaultLanguageFileName = "English.txt";
     private const long MaxLogBytes = 262144;
@@ -266,10 +266,6 @@ public sealed partial class SensorReadoutForm : Form
         closeRequestEvent = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.ManualReset, Program.CloseRequestEventName);
         showRequestEvent = new System.Threading.EventWaitHandle(false, System.Threading.EventResetMode.ManualReset, Program.ShowRequestEventName);
         startMinimizedRequested = startMinimized;
-        if ((startMinimizedRequested || settings.StartMinimizedToTray) && !settings.TrayStatusEnabled)
-        {
-            settings.TrayStatusEnabled = true;
-        }
         UpdateWindowTitle();
         KeyPreview = true;
         StartPosition = FormStartPosition.CenterScreen;

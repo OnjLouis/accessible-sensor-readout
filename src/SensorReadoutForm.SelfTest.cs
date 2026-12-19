@@ -66,6 +66,7 @@ public sealed partial class SensorReadoutForm : Form
             form.RunSelfTestStep(results, "Reading tree expansion preference", delegate { form.SelfTestReadingTreeExpansionPreference(); });
             form.RunSelfTestStep(results, "Show/hide expansion preservation", delegate { form.SelfTestExpansionPreservation(); });
             form.RunSelfTestStep(results, "Tray tooltip modes", delegate { form.SelfTestTrayStatusText(); });
+            form.RunSelfTestStep(results, "Tray visibility with minimized startup", form.SelfTestTrayVisibilityWithMinimizedStartup);
             form.RunSelfTestStep(results, "Visual status badges and meters", delegate { form.SelfTestVisualStatusBadgesAndMeters(); });
             form.RunSelfTestStep(results, "Byte unit formatting modes", delegate { form.SelfTestByteUnitFormattingModes(); });
             form.RunSelfTestStep(results, "Pending refresh coalescing", delegate { form.SelfTestPendingRefreshCoalescing(); });

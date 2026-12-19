@@ -443,7 +443,6 @@ public sealed partial class PreferencesForm : Form
             if (runAtStartupCheckBox.Checked)
             {
                 startMinimizedCheckBox.Checked = true;
-                trayStatusCheckBox.Checked = true;
                 desktopShortcutCheckBox.Checked = true;
             }
         };
@@ -454,9 +453,8 @@ public sealed partial class PreferencesForm : Form
             {
                 StartupRegistrationChanged = true;
             }
-            if (startMinimizedCheckBox.Checked)
+            if (startMinimizedCheckBox.Checked && trayStatusCheckBox.Checked)
             {
-                trayStatusCheckBox.Checked = true;
                 PromptForShowHideHotKeyIfNeeded();
             }
         };

@@ -268,10 +268,6 @@ public sealed partial class SensorReadoutForm : Form
         settings.DiagnosticsPlaySounds = dialog.DiagnosticsPlaySounds;
         settings.DiagnosticsStartSoundFile = dialog.DiagnosticsStartSoundFile;
         settings.DiagnosticsCompleteSoundFile = dialog.DiagnosticsCompleteSoundFile;
-        if (settings.RunAtStartup || settings.StartMinimizedToTray)
-        {
-            settings.TrayStatusEnabled = true;
-        }
         settings.LoggingLevel = dialog.LoggingLevel;
         settings.TrayItemKeys = dialog.TrayItemKeys;
         settings.SpokenHotKeys = dialog.SpokenHotKeys;

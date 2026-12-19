@@ -1,6 +1,6 @@
 # Sensor Readout
 
-Current version: 6.6.5.
+Current version: 6.6.6.
 
 **Important update note:** If you are running 6.0.0 or 6.1.0, download the current release manually once. Those two versions cannot complete their own signed update because the temporary updater omitted a required program file. Your settings are preserved, and later automatic updates work normally.
 
@@ -336,7 +336,7 @@ Run at Windows startup shows whether this program location is registered with Wi
 - Uninstall from this PC: when running from the installed copy, remove the installed app files and shortcuts. The uninstall dialog can also remove `Config`, `Logs`, and `Reports` when you want a complete cleanup.
 - Run at Windows startup: create or remove a Windows logon task for the current user. Sensor Readout uses a scheduled task so it can start reliably with the administrator rights it needs for hardware access.
 - Create desktop shortcut: create or remove a `Sensor Readout.lnk` shortcut on the desktop.
-- Start minimized to notification area: open directly to the tray instead of showing the main window.
+- Start minimized to notification area: start in the tray when its icon is enabled, or minimize to the taskbar when the icon is hidden.
 - Startup speech: choose whether Sensor Readout speaks when it starts and edit the spoken message.
 - Startup and shutdown sounds: choose WAV files from the `Sounds` folder.
 - Diagnostics feedback: choose whether diagnostics speak progress and play start/completion sounds.
@@ -792,6 +792,10 @@ These tools are outside Sensor Readout; use the vendor or project pages and only
 Sensor Readout only reads these optional support paths unless a plug-in clearly says otherwise. It does not flash firmware or replace the laptop maker's own setup tools.
 
 ## Changelog
+
+### 6.6.6
+
+- Fixed: Turning off notification-area status stays in effect with Windows startup enabled. A minimized app uses the taskbar when its tray icon is hidden. (#30)
 
 ### 6.6.5
 

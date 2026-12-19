@@ -1010,11 +1010,6 @@ public sealed partial class SensorReadoutForm : Form
         if (value.RunAtStartup)
         {
             value.StartMinimizedToTray = true;
-            value.TrayStatusEnabled = true;
-        }
-        else if (value.StartMinimizedToTray)
-        {
-            value.TrayStatusEnabled = true;
         }
     }
 
